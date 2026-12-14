@@ -160,7 +160,6 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', TRUST_PROXY);
 
-// Pi Developer Portal domain verification handler (runs before Helmet/CORS/rate-limit)
 let VALIDATION_STR = '20d81522d735fa1b3225bee064d3ecce15c0cd0b7fd5b9b2dea94a2cbe42951a79ccabc19ae9db32ae7ad0061b08b26bd9ef36df49b1ac0b9f422f2c2b4a1982';
 try { const f = fs.readFileSync(path.join(__dirname, 'validation-key.txt'), 'utf8').trim(); if (f && !f.startsWith('REPLACE_')) VALIDATION_STR = f; } catch (e) {}
 const VALIDATION_BODY = Buffer.from(VALIDATION_STR, 'utf8');
