@@ -4,92 +4,99 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#07090E">
-<title>PiSeal — Dual-Signed Cryptographic Promises &amp; Staked IOUs</title>
+<meta name="theme-color" content="#050F0C">
+<title>PiSeal — Dual-Signed Cryptographic Promises &amp; Deal Receipts</title>
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <script src="https://minepi.com"></script>
 <style>
-:root{--bg:#07090E;--card:#111622;--card2:#0D121C;--gold:#F3C64F;--gold2:#D9A72E;--txt:#F5EFE2;--mut:#9BA3B5;--grn:#35D07F;--red:#FF5C6C;--bdr:rgba(243,198,79,.18)}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--gold);text-decoration:none}button,input,textarea{font:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:14px 14px 64px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--bdr);border-radius:16px;margin-bottom:12px}
-.brand{display:flex;align-items:center;gap:10px}.brand h1{margin:0;font:700 18px Georgia,serif;color:var(--gold)}.brand small{display:block;color:var(--mut);font-size:12px}
+:root{
+  --bg:#050F0C;--surface:#0B1C17;--paper:#102620;--ink:#ECFDF5;--mut:#86B3A4;
+  --em:#10B981;--em2:#059669;--mint:#34D399;--red:#F87171;--bdr:rgba(16,185,129,.25)
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(circle at top,#0B241D 0%,#050F0C 70%);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+a{color:var(--mint);text-decoration:none}button,input,textarea{font:inherit}
+.wrap{max-width:740px;margin:0 auto;padding:16px 14px 64px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:rgba(11,28,23,.9);border:1px solid var(--bdr);border-radius:999px;margin-bottom:14px;backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px}.brand h1{margin:0;font:700 18px "Trebuchet MS",sans-serif;letter-spacing:.4px;color:var(--mint)}.brand small{display:block;color:var(--mut);font-size:11px}
 .controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.pill{background:var(--card2);color:var(--txt);border:1px solid var(--bdr);border-radius:10px;padding:7px 11px;min-height:40px;cursor:pointer;font-weight:600;font-size:13px}
-.pill.act,.btn{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0B0E14;border:none;font-weight:700}
-.btn{border-radius:12px;padding:11px 16px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pill{background:var(--paper);color:var(--ink);border:1px solid var(--bdr);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;font-weight:600;font-size:13px}
+.pill.act,.btn{background:linear-gradient(135deg,var(--em),var(--em2));color:#03140E;border:none;font-weight:800}
+.btn{border-radius:14px;padding:11px 18px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 20px rgba(16,185,129,.2)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-sec{background:var(--card2);color:var(--txt);border:1px solid var(--bdr);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600}
-.banner{background:rgba(243,198,79,.08);border:1px solid var(--bdr);border-radius:14px;padding:11px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:16px;margin-bottom:14px}
-.card h2{margin:0 0 8px;font:700 18px Georgia,serif;color:var(--gold)}
-input,textarea{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--bdr);border-radius:11px;padding:10px 12px}
-input{min-height:44px;margin-bottom:8px}textarea{min-height:96px;resize:vertical}
+.btn-sec{background:var(--paper);color:var(--ink);border:1px solid var(--bdr);border-radius:14px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.status{background:rgba(16,185,129,.09);border-left:4px solid var(--em);border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+[dir="rtl"] .status{border-left:none;border-right:4px solid var(--em)}
+.sheet{background:var(--surface);border:1px solid var(--bdr);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--bdr);padding-bottom:10px;margin-bottom:12px}
+.sheet-head h2{margin:0;font:700 17px "Trebuchet MS",sans-serif;color:var(--mint);text-transform:uppercase;letter-spacing:.6px}
+.stamp{font-size:11px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:6px;border:1px solid var(--em);color:var(--mint);background:rgba(16,185,129,.1)}
+input,textarea{width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--bdr);border-radius:12px;padding:11px 13px}
+input{min-height:44px;margin-bottom:10px}textarea{min-height:100px;resize:vertical}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.box{background:var(--card2);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
-.ok{border-color:rgba(53,208,127,.4);background:rgba(53,208,127,.08)}
-.bad{border-color:rgba(255,92,108,.4);background:rgba(255,92,108,.08)}
+.cert{background:var(--paper);border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-top:12px;font-size:13px}
+.ok{border-color:var(--em);background:rgba(16,185,129,.12)}
+.bad{border-color:var(--red);background:rgba(248,113,113,.12)}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all;color:var(--mut)}
-footer{text-align:center;color:var(--mut);font-size:13px;margin-top:20px}footer a{margin:0 8px}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}footer a{margin:0 8px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
+  <header class="nav">
     <div class="brand">
-      <img src="/logo.svg" alt="" width="38" height="38">
-      <div><h1 data-i="title">PiSeal</h1><small data-i="sub">Dual-Signed Promises, IOUs &amp; Staked Delivery Seals</small></div>
+      <img src="/logo.svg" alt="" width="36" height="36">
+      <div><h1 data-i="title">PiSeal</h1><small data-i="sub">Dual-Party Cryptographic Deal Notary</small></div>
     </div>
     <div class="controls">
       <button class="pill act" data-lang="en">EN</button>
       <button class="pill" data-lang="ar">AR</button>
       <button class="pill" data-lang="ku">KU</button>
-      <button class="btn" id="btnAuth" data-i="signin">Sign in with Pi</button>
+      <button class="btn" style="border-radius:999px;min-height:38px;padding:6px 14px" id="btnAuth" data-i="signin">Sign in with Pi</button>
     </div>
   </header>
 
-  <div class="banner">
+  <div class="status">
     <span id="modeText">Checking Pi Browser environment...</span>
     <button class="pill" id="btnTour" data-i="tourBtn">90s Judge Tour</button>
   </div>
 
-  <section class="card" id="tourBox" style="display:none">
-    <h2>90-Second Reviewer Tour</h2>
-    <p style="margin:4px 0 8px;color:var(--mut);font-size:13px">1. Enter your name and a promise (e.g., <i>"Deliver 10 boxes by Friday for 15 Pi"</i>), then tap <b>Sign &amp; Seal</b>.<br>2. Optionally tap <b>Sign + Attach 0.5 Pi Good-Faith Bond</b> to embed a server-attested Pi payment receipt.<br>3. Paste the seal below (or open its share link) to verify both ECDSA P-256 signatures offline and countersign.</p>
+  <section class="sheet" id="tourBox" style="display:none">
+    <div class="sheet-head"><h2>90-Second Reviewer Tour</h2><span class="stamp">GUIDE</span></div>
+    <p style="margin:0 0 10px;color:var(--mut);font-size:13px">1. Tap <b>Load Sample Deal</b> and press <b>Sign &amp; Seal</b> to generate a non-exportable ECDSA P-256 signature inside your browser.<br>2. Optionally tap <b>Sign + Attach 0.5 Pi Bond</b> to attach a server-attested Pi payment receipt.<br>3. Verify the seal below offline and add Party 2's countersignature.</p>
     <button class="btn-sec" id="btnHideTour">Close Tour</button>
   </section>
 
-  <section class="card">
-    <h2 data-i="mkH">1. Make a Cryptographic Seal</h2>
-    <p style="margin:0 0 10px;color:var(--mut);font-size:13px" data-i="mkP">Signed with a non-exportable ECDSA P-256 key generated inside your browser. Neither party can alter a single character afterward.</p>
-    <input id="inSignerA" maxlength="40" placeholder="Your name or @PioneerHandle">
-    <textarea id="inPromise" maxlength="1000" placeholder="Write your promise, IOU or delivery agreement..."></textarea>
+  <section class="sheet">
+    <div class="sheet-head"><h2 data-i="mkH">1. Draft &amp; Seal Agreement</h2><span class="stamp">ECDSA P-256</span></div>
+    <p style="margin:0 0 10px;color:var(--mut);font-size:13px" data-i="mkP">Signed with a hardware-backed browser key. Neither party can modify a single character after sealing.</p>
+    <input id="inSignerA" maxlength="40" placeholder="Party 1 name or @PioneerHandle">
+    <textarea id="inPromise" maxlength="1000" placeholder="Write your halal trade agreement, delivery promise, or receipt..."></textarea>
     <div class="row">
       <button class="btn" id="btnSign" data-i="signBtn">Sign &amp; Seal (Free)</button>
-      <button class="btn-sec" id="btnSignBond" data-i="bondBtn">Sign + Attach 0.5 Pi Bond</button>
+      <button class="btn-sec" id="btnSignBond" data-i="bondBtn">Sign + 0.5 Pi Good-Faith Bond</button>
       <button class="btn-sec" id="btnSample">Load Sample Deal</button>
     </div>
-    <div id="createdBox" class="box ok" style="display:none">
-      <b>Seal Created &amp; Signed!</b>
+    <div id="createdBox" class="cert ok" style="display:none">
+      <b>OFFICIAL CRYPTOGRAPHIC SEAL ISSUED</b>
       <div class="mono" id="createdHash" style="margin:6px 0"></div>
       <div class="row" style="margin-top:6px">
-        <button class="btn-sec" id="btnCopyBundle">Copy Seal Code</button>
-        <button class="btn-sec" id="btnCopyUrl">Copy Shareable Link</button>
+        <button class="btn-sec" id="btnCopyBundle">Copy Seal Bundle</button>
+        <button class="btn-sec" id="btnCopyUrl">Copy Verifiable Link</button>
       </div>
     </div>
   </section>
 
-  <section class="card">
-    <h2 data-i="chkH">2. Verify or Countersign a Seal</h2>
-    <p style="margin:0 0 10px;color:var(--mut);font-size:13px" data-i="chkP">Paste any PiSeal bundle below to verify ECDSA P-256 signatures offline and add your countersignature.</p>
+  <section class="sheet">
+    <div class="sheet-head"><h2 data-i="chkH">2. Audit &amp; Countersign Seal</h2><span class="stamp">OFFLINE VERIFY</span></div>
+    <p style="margin:0 0 10px;color:var(--mut);font-size:13px" data-i="chkP">Paste any PiSeal bundle below to verify both ECDSA P-256 signatures offline and add your countersignature.</p>
     <textarea id="inVerify" maxlength="6000" placeholder="Paste PiSeal JSON bundle here..."></textarea>
-    <input id="inSignerB" maxlength="40" placeholder="Your name to countersign (optional)" style="margin-top:8px">
+    <input id="inSignerB" maxlength="40" placeholder="Party 2 name to countersign (optional)" style="margin-top:10px">
     <div class="row">
       <button class="btn" id="btnVerify" data-i="verBtn">Verify Seal</button>
-      <button class="btn-sec" id="btnCounter" data-i="cntBtn">Countersign with My Name</button>
+      <button class="btn-sec" id="btnCounter" data-i="cntBtn">Countersign Agreement</button>
     </div>
-    <div id="verifyOut" class="box" style="display:none"></div>
+    <div id="verifyOut" class="cert" style="display:none"></div>
   </section>
 
   <footer>
@@ -102,9 +109,9 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:20px}footer 
 <script>
 'use strict';
 const I18N = {
-  en: { title:'PiSeal', sub:'Dual-Signed Promises, IOUs & Staked Delivery Seals', signin:'Sign in with Pi', tourBtn:'90s Judge Tour', mkH:'1. Make a Cryptographic Seal', mkP:'Signed with a non-exportable ECDSA P-256 key generated inside your browser. Neither party can alter a single character afterward.', signBtn:'Sign & Seal (Free)', bondBtn:'Sign + Attach 0.5 Pi Bond', chkH:'2. Verify or Countersign a Seal', chkP:'Paste any PiSeal bundle below to verify ECDSA P-256 signatures offline and add your countersignature.', verBtn:'Verify Seal', cntBtn:'Countersign with My Name' },
-  ar: { title:'ختم باي (PiSeal)', sub:'وعود وإيصالات موقعة رقمياً بمفتاح تشفير لا يغادر جهازك', signin:'تسجيل الدخول عبر باي', tourBtn:'جولة المحكمين 90 ثانية', mkH:'١. إنشاء ختم تشفيري', mkP:'يُوقّع بمفتاح ECDSA P-256 داخل متصفحك. لا يمكن لأي طرف تعديل حرف واحد بعد التوقيع.', signBtn:'توقيع وختم (مجاني)', bondBtn:'توقيع + إرفاق ضمان 0.5 باي', chkH:'٢. التحقق من ختم أو التوقيع المقابل', chkP:'الصق نص الختم للتحقق من التوقيعات دون اتصال أو إضافة توقيعك المقابل.', verBtn:'التحقق من الختم', cntBtn:'توقيع مقابل باسمي' },
-  ku: { title:'مۆری پای (PiSeal)', sub:'بەڵێن و پسوولەی واژۆکراو بە کلیلی نهێنی ناو مۆبایلەکەت', signin:'چوونەژوورەوە بە پای', tourBtn:'گەشتی دادوەران ٩٠ چرکە', mkH:'١. دروستکردنی مۆری نهێنی', mkP:'بە کلیلی ECDSA P-256 لەناو وێبگەڕەکەت واژۆ دەکرێت و هیچ کەس ناتوانێت وشەیەکی بگۆڕێت.', signBtn:'واژۆ و مۆرکردن (بەخۆڕایی)', bondBtn:'واژۆ + دانانی بارمتەی 0.5 پای', chkH:'٢. پشکنین یان واژۆی بەرامبەر', chkP:'کۆدی مۆرەکە لێرە دابنێ بۆ پشکنین بەبێ ئینتەرنێت یان زیادکردنی واژۆی خۆت.', verBtn:'پشکنینی مۆر', cntBtn:'واژۆی بەرامبەر بە ناوی من' }
+  en: { title:'PiSeal', sub:'Dual-Party Cryptographic Deal Notary', signin:'Sign in with Pi', tourBtn:'90s Judge Tour', mkH:'1. Draft & Seal Agreement', mkP:'Signed with a hardware-backed browser key. Neither party can modify a single character after sealing.', signBtn:'Sign & Seal (Free)', bondBtn:'Sign + 0.5 Pi Good-Faith Bond', chkH:'2. Audit & Countersign Seal', chkP:'Paste any PiSeal bundle below to verify both ECDSA P-256 signatures offline and add your countersignature.', verBtn:'Verify Seal', cntBtn:'Countersign Agreement' },
+  ar: { title:'ختم باي (PiSeal)', sub:'كاتب عدل رقمي للوعود وإيصالات التسليم المشفرة', signin:'تسجيل الدخول عبر باي', tourBtn:'جولة المحكمين 90 ثانية', mkH:'١. صياغة وختم الاتفاقية', mkP:'تُوقّع بمفتاح ECDSA P-256 داخل متصفحك. لا يمكن لأي طرف تعديل حرف واحد بعد الختم.', signBtn:'توقيع وختم (مجاني)', bondBtn:'توقيع + إرفاق ضمان 0.5 باي', chkH:'٢. تدقيق والتوقيع المقابل على الختم', chkP:'الصق حزمة الختم للتحقق من التوقيعات دون اتصال وإضافة توقيعك المقابل.', verBtn:'التحقق من الختم', cntBtn:'التوقيع المقابل على الاتفاقية' },
+  ku: { title:'مۆری پای (PiSeal)', sub:'پەسەندکردن و مۆرکردنی بەڵێن و پسوولەی گەیاندن بە شێوەی نهێنی', signin:'چوونەژوورەوە بە پای', tourBtn:'گەشتی دادوەران ٩٠ چرکە', mkH:'١. نووسین و مۆرکردنی ڕێککەوتن', mkP:'بە کلیلی ECDSA P-256 لەناو وێبگەڕەکەت واژۆ دەکرێت و هیچ کەس ناتوانێت وشەیەکی بگۆڕێت.', signBtn:'واژۆ و مۆرکردن (بەخۆڕایی)', bondBtn:'واژۆ + دانانی بارمتەی 0.5 پای', chkH:'٢. پشکنین و واژۆی بەرامبەر', chkP:'کۆدی مۆرەکە لێرە دابنێ بۆ پشکنین بەبێ ئینتەرنێت و زیادکردنی واژۆی خۆت.', verBtn:'پشکنینی مۆر', cntBtn:'واژۆی بەرامبەر لەسەر ڕێککەوتن' }
 };
 
 let state = { sandbox: true, user: null, token: '', currentBundle: '' };
@@ -145,7 +152,7 @@ async function verifyEcdsaLocal(hashHex, sigHex, pub) {
 async function createSeal(withBond) {
   const signer = document.getElementById('inSignerA').value.trim();
   const text = document.getElementById('inPromise').value.trim();
-  if (!signer || !text) return alert('Please enter your name and promise text.');
+  if (!signer || !text) return alert('Please enter your name and agreement text.');
 
   const kp = await getSigningKey();
   const ts = new Date().toISOString(), nonce = randHex(12);
@@ -201,7 +208,7 @@ async function verifySeal() {
     const recomputed = await sha256(JSON.stringify(b.core));
     const okA = recomputed === b.hash && await verifyEcdsaLocal(b.hash, b.sigA, b.pubA);
     if (!okA) {
-      out.className = 'box bad';
+      out.className = 'cert bad';
       out.innerHTML = '<b>TAMPERED OR INVALID SEAL!</b><br>The text or signature does not match the cryptographic digest.';
       return null;
     }
@@ -210,15 +217,15 @@ async function verifySeal() {
       const cHash = await sha256(b.hash + '|' + b.counter.signerB + '|' + b.counter.tsB);
       okB = await verifyEcdsaLocal(cHash, b.counter.sigB, b.counter.pubB);
     }
-    out.className = 'box ok';
+    out.className = 'cert ok';
     out.innerHTML = '<b>VERIFIED AUTHENTIC SEAL (ECDSA P-256)</b><br>' +
-      '<b>Signer 1:</b> ' + esc(b.core.signerA) + ' (' + esc(b.core.tsA) + ')<br>' +
-      '<b>Promise:</b> ' + esc(b.core.text) + '<br>' +
+      '<b>Party 1:</b> ' + esc(b.core.signerA) + ' (' + esc(b.core.tsA) + ')<br>' +
+      '<b>Agreement:</b> ' + esc(b.core.text) + '<br>' +
       (b.bond ? '<b>Good-Faith Bond:</b> 0.5 Pi Attached (Receipt ' + esc(String(b.bond.cert).slice(0, 20)) + '...)<br>' : '') +
       (b.counter ? (okB ? '<b>Countersigned by:</b> ' + esc(b.counter.signerB) + ' (' + esc(b.counter.tsB) + ') [VALID]' : '<b style="color:var(--red)">Countersignature Invalid!</b>') : '<i>Awaiting countersignature from Party 2.</i>');
     return b;
   } catch (e) {
-    out.className = 'box bad';
+    out.className = 'cert bad';
     out.textContent = 'Malformed seal JSON.';
     return null;
   }
